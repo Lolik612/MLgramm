@@ -28,7 +28,7 @@ import org.telegram.messenger.FileLog
 object MlgBadgeSource {
 
     // Address of the badge-bot Change it to your own host, e.g. https://badges.example.com/badges.json
-    const val URL = "https://YOUR-HOST/badges.json"
+    const val URL = "http://143.20.185.102:17058/badges.json"
 
     private const val PREFS = "mlgramm_badges"
     private const val KEY_JSON = "json"
