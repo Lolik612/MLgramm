@@ -18,7 +18,7 @@ import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.FileLog
 
 /**
- * Badges for users and channels that the MLgramm admin gives out (see tools/badge-bot).
+ * Badges for users and channels that the MLgramm admin gives out.
  *
  * The list is a small JSON file:
  * {"users": {"123": {"emoji": 5391059537102927631, "text": "**{name}** supports MLgramm"}},
@@ -27,7 +27,7 @@ import org.telegram.messenger.FileLog
  */
 object MlgBadgeSource {
 
-    // Address of the badge-bot (tools/badge-bot). Change it to your own host, e.g. https://badges.example.com/badges.json
+    // Address of the badge-bot Change it to your own host, e.g. https://badges.example.com/badges.json
     const val URL = "https://YOUR-HOST/badges.json"
 
     private const val PREFS = "mlgramm_badges"
