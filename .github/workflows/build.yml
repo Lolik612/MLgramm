@@ -51,9 +51,14 @@ jobs:
         run: |
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           [ -x "$SDKM" ] || SDKM="$(command -v sdkmanager)"
-          yes | "$SDKM" --licenses > /dev/null || true
-          "$SDKM" "platforms;android-37" "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;4.0.2" || \
-          "$SDKM" "platforms;android-37" "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;3.31.6"
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" --list 2>/dev/null | grep -E "platforms;android-3[5-9]" | head -10 || true
+          # install one by one: a package with an unknown name must not fail the build,
+          # Gradle downloads whatever is still missing (licenses are accepted above)
+          for pkg in "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;4.0.2" "cmake;3.31.6" \
+                     "platforms;android-37.0" "platforms;android-37" "platforms;android-36"; do
+            "$SDKM" "$pkg" > /dev/null 2>&1 && echo "installed $pkg" || echo "skipped $pkg"
+          done
 
       - name: Create API_KEYS
         env:
