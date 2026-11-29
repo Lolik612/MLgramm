@@ -103,9 +103,6 @@ jobs:
               -storepass "$PASS" -keypass "$PASS" -dname "CN=MLgramm"
           fi
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-
       - name: Build APK
         run: |
           VARIANT="${{ github.event.inputs.variant }}"
